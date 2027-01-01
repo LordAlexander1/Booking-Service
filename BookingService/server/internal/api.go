@@ -2,7 +2,6 @@ package internal
 
 import (
 	"encoding/json"
-	"fmt"
 	"io"
 	"net/http"
 	"strconv"
@@ -10,7 +9,6 @@ import (
 )
 
 func correctClassroom(classroom string) bool {
-	fmt.Println(classroom)
 	if !strings.HasPrefix(classroom, "R") || len(classroom) != 4 {
 		return false
 	}
@@ -52,7 +50,7 @@ func (h *Handler) GetClassroom(w http.ResponseWriter, req *http.Request) error {
 	row, err := h.Classrooms.GetRow("classroom", room)
 	if err != nil {
 		w.WriteHeader(500)
-		fmt.Println("query to database failed")
+		w.Write([]byte("query to database failed\n"))
 		return err
 	}
 	resp, _ := json.Marshal(row)
@@ -108,7 +106,7 @@ func (h *Handler) AddClassroom(w http.ResponseWriter, req *http.Request) error {
 	})
 	if err != nil {
 		w.WriteHeader(500)
-		_, _ = w.Write([]byte("couldn't add data to database"))
+		_, _ = w.Write([]byte("couldn't add data to database\n"))
 		return err
 	}
 	w.WriteHeader(200)
@@ -119,14 +117,14 @@ func (h *Handler) DeleteClassroom(w http.ResponseWriter, req *http.Request) erro
 	data, err := io.ReadAll(req.Body)
 	if err != nil {
 		w.WriteHeader(400)
-		_, _ = w.Write([]byte("incorrect input"))
+		_, _ = w.Write([]byte("incorrect input\n"))
 		return IncorrectInput
 	}
 	var id int
 	id, err = strconv.Atoi(string(data))
 	if err = h.Classrooms.DeleteRow(id); err != nil {
 		w.WriteHeader(500)
-		_, _ = w.Write([]byte("couldn't delete data from database"))
+		_, _ = w.Write([]byte("couldn't delete data from database\n"))
 		return err
 	}
 	w.WriteHeader(200)
@@ -164,7 +162,7 @@ func (h *Handler) GetHost(w http.ResponseWriter, req *http.Request) error {
 	row, err := h.Classrooms.GetRow("classroom", room)
 	if err != nil {
 		w.WriteHeader(500)
-		fmt.Println("query to database failed")
+		w.Write([]byte("query to database failed\n"))
 		return err
 	}
 	hostId := row["host_id"]
