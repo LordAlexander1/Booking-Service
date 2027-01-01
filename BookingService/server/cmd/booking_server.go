@@ -38,6 +38,9 @@ func main() {
 	mux.HandleFunc("POST /classrooms/{room}", internal.ErrorMiddleware(handler.DeleteClassroom, log))
 	mux.HandleFunc("GET /hosts", internal.ErrorMiddleware(handler.GetHosts, log))
 	mux.HandleFunc("GET /classrooms/{room}/hosts", internal.ErrorMiddleware(handler.GetHost, log))
+	mux.HandleFunc("GET /web", internal.ErrorMiddleware(handler.HomePage, log))
+	mux.HandleFunc("GET /web/classrooms", internal.ErrorMiddleware(handler.HtmlClassrooms, log))
+	mux.HandleFunc("GET /web/hosts", internal.ErrorMiddleware(handler.HtmlHosts, log))
 	server := http.Server{
 		Addr:    "localhost:8080",
 		Handler: mux,

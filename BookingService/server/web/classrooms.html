@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список аудиторий</title>
+</head>
+<body>
+<h2>
+    Список аудиторий
+</h2>
+<table>
+    <tr>
+        <td>Номер аудитории</td>
+        <td>Тип аудитории</td>
+        <td>Размер аудитории</td>
+    </tr>
+    {{range .}}
+        <tr>
+            <td>{{index . "classroom"}}</td>
+            <td>{{index . "roomType"}}</td>
+            <td>{{index . "size"}}</td>
+        </tr>
+    {{end}}
+</table>
+</body>
+</html>

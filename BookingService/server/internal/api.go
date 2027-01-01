@@ -2,6 +2,7 @@ package internal
 
 import (
 	"encoding/json"
+	"html/template"
 	"io"
 	"net/http"
 	"strconv"
@@ -17,6 +18,16 @@ func correctClassroom(classroom string) bool {
 		return false
 	}
 	return roomNumber >= 100 && roomNumber < 500 && ((roomNumber-1)/10)%10 == 0
+}
+
+func (h *Handler) HomePage(w http.ResponseWriter, req *http.Request) error {
+	tmpl := template.Must(template.ParseFiles("web/main_page.html"))
+	if err := tmpl.Execute(w, ""); err != nil {
+		w.WriteHeader(500)
+		return err
+	}
+	w.WriteHeader(200)
+	return nil
 }
 
 func (h *Handler) GetClassrooms(w http.ResponseWriter, req *http.Request) error {
@@ -35,6 +46,22 @@ func (h *Handler) GetClassrooms(w http.ResponseWriter, req *http.Request) error 
 		return &WritingErr{
 			err,
 		}
+	}
+	w.WriteHeader(200)
+	return nil
+}
+
+func (h *Handler) HtmlClassrooms(w http.ResponseWriter, req *http.Request) error {
+	res, err := h.Classrooms.GetRows()
+	if err != nil {
+		w.WriteHeader(500)
+		_, _ = w.Write([]byte("query to database failed\n"))
+		return err
+	}
+	tmpl := template.Must(template.ParseFiles("web/classrooms.html"))
+	if err = tmpl.Execute(w, res); err != nil {
+		w.WriteHeader(500)
+		return err
 	}
 	w.WriteHeader(200)
 	return nil
@@ -147,6 +174,22 @@ func (h *Handler) GetHosts(w http.ResponseWriter, req *http.Request) error {
 		return &WritingErr{
 			err,
 		}
+	}
+	w.WriteHeader(200)
+	return nil
+}
+
+func (h *Handler) HtmlHosts(w http.ResponseWriter, req *http.Request) error {
+	res, err := h.Hosts.GetRows()
+	if err != nil {
+		w.WriteHeader(500)
+		_, _ = w.Write([]byte("query to database failed\n"))
+		return err
+	}
+	tmpl := template.Must(template.ParseFiles("web/hosts.html"))
+	if err = tmpl.Execute(w, res); err != nil {
+		w.WriteHeader(500)
+		return err
 	}
 	w.WriteHeader(200)
 	return nil
