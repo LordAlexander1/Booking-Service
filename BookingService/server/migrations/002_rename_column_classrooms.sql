@@ -1,1 +1,1 @@
-UPDATE Classrooms 
+ALTER TABLE Classrooms RENAME user_id TO host_id;

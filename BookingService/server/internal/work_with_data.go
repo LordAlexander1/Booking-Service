@@ -1,4 +1,4 @@
-package server
+package internal
 
 type Row map[string]any
 
@@ -7,4 +7,16 @@ type DataFrame interface {
 	GetRow(string, any) (Row, error)
 	AddRow(Row) error
 	DeleteRow(int) error
+}
+
+type DFError struct {
+	Err error
+}
+
+func (e *DFError) Error() string {
+	return e.Err.Error()
+}
+
+func (e *DFError) Unwrap() error {
+	return e.Err
 }

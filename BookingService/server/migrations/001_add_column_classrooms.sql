@@ -1,0 +1,1 @@
+ALTER TABLE Classrooms ADD COLUMN user_id INTEGER REFERENCES Hosts(id);

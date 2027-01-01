@@ -23,26 +23,51 @@ func (class ClassroomData) String() string {
 }
 
 func main() {
-	db, err := sql.Open("sqlite3", "./classrooms.db")
+	db, err := sql.Open("sqlite3", "./booking.db")
 	if err != nil {
 		log.Fatal(err)
 	}
 	defer db.Close()
 	_, err = db.Exec(`
-		CREATE TABLE IF NOT EXISTS Classrooms (
+		CREATE TABLE IF NOT EXISTS Hosts (
 		    id INTEGER PRIMARY KEY,
-		    classroom text NOT NULL,
-		    roomType text,
-		    size INTEGER NOT NULL
+		  	host TEXT NOT NULL,
+		  	email TEXT
 		)
 	`)
 	if err != nil {
 		log.Fatal(err)
 	}
-	_, err = db.Exec(`
-		CREATE UNIQUE INDEX classrooms_unique
-		ON Classrooms (classroom)
-	`)
+	/*
+		hosts := []map[string]any{
+			{
+				"host":  "Alexander Torba",
+				"email": "adtorba@edu.hse.ru",
+			},
+			{
+				"host": "Artem Loboda",
+			},
+		}
+		for _, host := range hosts {
+			fmt.Println(host)
+			query := "INSERT INTO Hosts ("
+			values := make([]any, 0, len(host))
+			flag := false
+			questionMarks := ""
+			for key, value := range host {
+				values = append(values, value)
+				if flag {
+					query += ", "
+					questionMarks += ", "
+				}
+				flag = true
+				query += key
+				questionMarks += "?"
+			}
+			query += ") VALUES (" + questionMarks + ")"
+			fmt.Println(query, values)
+			_, err = db.Exec(query, values...)
+		}*/
 	/*
 		for floor := 2; floor <= 4; floor++ {
 			for room := 1; room <= 10; room++ {
@@ -74,16 +99,4 @@ func main() {
 			}
 		}
 	*/
-	res, err := db.Query(`
-		SELECT * FROM Classrooms ORDER BY size
-	`)
-	if err != nil {
-		log.Fatal(err)
-	}
-	defer res.Close()
-	for res.Next() {
-		var class ClassroomData
-		err = res.Scan(&class.id, &class.classroom, &class.roomType, &class.size)
-		fmt.Println(class)
-	}
 }
